@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">Dose Reminder</string>
+    <string name="cd_app_logo">Dose Reminder medical cross logo</string>
+    <string name="cd_add_prescription">Add new prescription</string>
+    <string name="cd_close_dialog">Close</string>
+    <string name="cd_delete_prescription">Delete prescription</string>
+    <string name="cd_edit_prescription">Edit prescription</string>
+    <string name="cd_sign_out">Sign out</string>
+    <string name="cd_toggle_theme">Toggle light or dark theme</string>
+    <string name="cd_notifications">Enable notifications</string>
+    <string name="cd_medicine_icon">Medicine form icon</string>
+    <string name="cd_welcome_art">Calm pill and clock dial illustration</string>
+
+    <string name="tab_schedule">Schedule</string>
+    <string name="tab_prescriptions">Prescriptions</string>
+
+    <string name="auth_title">Dose Reminder</string>
+    <string name="auth_subtitle">Stay on top of every dose with gentle reminders and cloud-synced prescriptions.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_secure_note">Your prescriptions are private and synced securely to your account.</string>
+
+    <string name="progress_title">Today\'s Progress</string>
+    <string name="progress_title_date">Progress for %1$s</string>
+    <string name="progress_summary">%1$d of %2$d doses taken</string>
+    <string name="checklist_label">Medicine Checklist</string>
+    <string name="checklist_empty">No medicines scheduled for this day.</string>
+
+    <string name="section_today_schedule">Today\'s Schedule</string>
+    <string name="section_day_schedule">%1$s Schedule</string>
+    <string name="section_active_prescriptions">Active Prescriptions</string>
+    <string name="empty_schedule_title">All clear for this day</string>
+    <string name="empty_schedule_tip">Tap + to add a medicine prescription and start tracking your doses.</string>
+    <string name="empty_prescriptions_title">No prescriptions yet</string>
+    <string name="empty_prescriptions_tip">Add your daily medicines with times, days, and instructions.</string>
+
+    <string name="action_take">Take</string>
+    <string name="action_taken">Taken</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_skipped">Skipped</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save Prescription</string>
+    <string name="action_update">Update Prescription</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_enable_alerts">Enable Alerts</string>
+    <string name="action_dismiss">Dismiss</string>
+
+    <string name="status_dose_skipped">Dose skipped</string>
+    <string name="status_dose_taken">Dose taken</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_active">Active</string>
+    <string name="days_label">Days: %1$s</string>
+    <string name="everyday_label">Every day</string>
+
+    <string name="modal_new_prescription">New Prescription</string>
+    <string name="modal_edit_prescription">Edit Prescription</string>
+    <string name="field_med_name">Medicine Name</string>
+    <string name="field_dosage">Dosage Detail (e.g. 1 tablet)</string>
+    <string name="label_schedule_time">Schedule Time</string>
+    <string name="field_hour">Hour</string>
+    <string name="field_minute">Min</string>
+    <string name="label_repeat_schedule">Repeat Schedule</string>
+    <string name="label_form_type">Form / Type</string>
+    <string name="label_instructions">Prescription Instructions</string>
+    <string name="action_select_all">All days</string>
+
+    <string name="error_med_name">Please enter a valid medicine name (1–100 characters).</string>
+    <string name="error_dosage">Please enter dosage details (1–100 characters).</string>
+    <string name="error_time">Enter a valid hour (1–12) and minute (0–59).</string>
+    <string name="error_days">Please select at least one day.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+
+    <string name="delete_dialog_title">Delete prescription?</string>
+    <string name="delete_dialog_body">Remove %1$s and stop its scheduled reminders?</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_body">Signed in as %1$s. Your prescriptions stay safely saved in your account.</string>
+    <string name="notification_banner_text">Allow notifications so you never miss a scheduled dose.</string>
+
+    <string name="notification_channel_name">Medication Reminders</string>
+    <string name="notification_channel_desc">Alerts when it is time to take a scheduled dose.</string>
+    <string name="notification_title">Time for %1$s</string>
+    <string name="notification_body">%1$s • %2$s</string>
+    <string name="notification_body_no_instr">%1$s</string>
+    <string name="notification_action_take">Mark Taken</string>
+</resources>

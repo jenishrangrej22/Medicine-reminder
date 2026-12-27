@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "Medicine": {
+      "title": "Medicine",
+      "description": "A user's prescription medicine and recurring schedule.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who owns this prescription."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the medicine (1 to 100 chars)."
+        },
+        "dosage": {
+          "type": "string",
+          "description": "Dosage detail e.g. 1 tablet (1 to 100 chars)."
+        },
+        "hour": {
+          "type": "integer",
+          "description": "Scheduled hour in 12-hour format (1 to 12)."
+        },
+        "minute": {
+          "type": "integer",
+          "description": "Scheduled minute (0 to 59)."
+        },
+        "ampm": {
+          "type": "string",
+          "enum": ["AM", "PM"],
+          "description": "Period of day for the scheduled dose."
+        },
+        "days": {
+          "type": "array",
+          "description": "Days of the week when this dose is scheduled (1 to 7 entries)."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Pill", "Capsule", "Liquid", "Inhaler", "Injection", "Other"],
+          "description": "Form or delivery type of the medicine."
+        },
+        "instruction": {
+          "type": "string",
+          "enum": ["None", "Before food", "After food", "With water", "Empty Stomach"],
+          "description": "Instruction for taking the medicine."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether reminders for this prescription are active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "dosage", "hour", "minute", "ampm", "days", "type", "instruction", "enabled", "createdAt", "updatedAt"]
+    },
+    "DoseLog": {
+      "title": "DoseLog",
+      "description": "A record indicating whether a scheduled dose was taken or skipped on a given date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who owns this dose log."
+        },
+        "medicineId": {
+          "type": "string",
+          "description": "Document ID of the associated medicine."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "ISO date key (yyyy-MM-dd) for the scheduled dose day."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["taken", "skipped"],
+          "description": "Status recorded for this dose on dateKey."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "medicineId", "dateKey", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/medicines/{medicineId}": {
+      "schema": { "$ref": "#/entities/Medicine" },
+      "description": "User-scoped prescription medicines and recurring dose schedules."
+    },
+    "/users/{userId}/doseLogs/{logId}": {
+      "schema": { "$ref": "#/entities/DoseLog" },
+      "description": "User-scoped daily taken/skipped dose logs keyed deterministically by medicineId_dateKey."
+    }
+  }
+}

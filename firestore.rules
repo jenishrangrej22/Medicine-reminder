@@ -1,0 +1,110 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidMedicine(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.dosage is string && data.dosage.size() >= 1 && data.dosage.size() <= 100 &&
+        data.hour is int && data.hour >= 1 && data.hour <= 12 &&
+        data.minute is int && data.minute >= 0 && data.minute <= 59 &&
+        data.ampm is string && data.ampm in ['AM', 'PM'] &&
+        data.days is list && data.days.size() >= 1 && data.days.size() <= 7 &&
+        data.days.hasOnly(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']) &&
+        data.type is string && data.type in ['Pill', 'Capsule', 'Liquid', 'Inhaler', 'Injection', 'Other'] &&
+        data.instruction is string && data.instruction in ['None', 'Before food', 'After food', 'With water', 'Empty Stomach'] &&
+        data.enabled is bool &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidDoseLog(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.medicineId is string && isValidId(data.medicineId) &&
+        data.dateKey is string && data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.status is string && data.status in ['taken', 'skipped'] &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/medicines/{medicineId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(medicineId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(medicineId) &&
+        incoming().keys().hasAll([
+          'userId', 'name', 'dosage', 'hour', 'minute', 'ampm',
+          'days', 'type', 'instruction', 'enabled', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'name', 'dosage', 'hour', 'minute', 'ampm',
+          'days', 'type', 'instruction', 'enabled', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidMedicine(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(medicineId) &&
+        isValidMedicine(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'dosage', 'hour', 'minute', 'ampm',
+          'days', 'type', 'instruction', 'enabled', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(medicineId);
+    }
+
+    match /users/{userId}/doseLogs/{logId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(logId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(logId) &&
+        incoming().keys().hasAll([
+          'userId', 'medicineId', 'dateKey', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'medicineId', 'dateKey', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        logId == (incoming().medicineId + '_' + incoming().dateKey) &&
+        isValidDoseLog(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(logId) &&
+        isValidDoseLog(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().medicineId == existing().medicineId &&
+        incoming().dateKey == existing().dateKey &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(logId);
+    }
+  }
+}

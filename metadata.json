@@ -1,0 +1,6 @@
+{
+  "name": "Dose Reminder",
+  "description": "Manage prescriptions, track daily medication schedules, log taken or skipped doses, and receive timely reminders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
